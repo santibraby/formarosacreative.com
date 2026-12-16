@@ -26,7 +26,7 @@
 # Lines starting with # are ignored. Push to go live (~5 min).
 # ============================================================
 
-CS 26-01 | CREATIVE DIRECTION | Experiential | Forma Rosa Studio | Forma Rosa Creative Gallery Exhibit for the Wave Column | https://formarosacreative.com/wp-content/uploads/2026/10/CS-26-01-CREATIVE-DIRECTION-EXPERIENTIAL-poster.jpg | https://formarosacreative.com/wp-content/uploads/2026/10/CS-26-01-CREATIVE-DIRECTION-EXPERIENTIAL.pdf
+CS 26-01 | CREATIVE DIRECTION | Experiential | Forma Rosa Studio | Forma Rosa Creative Gallery Exhibit for the Wave Column | https://formarosacreative.com/wp-content/uploads/2026/12/FS-26-01-EXPERIENTIAL-WAVE-EXHIBIT-poster.jpg | https://formarosacreative.com/wp-content/uploads/2026/12/FS-26-01-EXPERIENTIAL-WAVE-EXHIBIT-qkd2d3t9h2.pdf
 CS 26-03 | DESIGN DEVELOPMENT | INTERIOR ARCHITECTURE | OAD Interiors | Forma Rosa Creative Design and Technical Development | https://formarosacreative.com/wp-content/uploads/2026/12/FS-26-03-INTERIOR-ARCHITECTURE-DESIGN-DEVELOPMENT-poster.jpg | https://formarosacreative.com/wp-content/uploads/2026/12/FS-26-03-INTERIOR-ARCHITECTURE-DESIGN-DEVELOPMENT-hjqnchw354.pdf
 CS- 26-04 | VISUALIZATION | EXHIBITION | SOFT WITNESS | Luxury furniture modeling and visualization | https://formarosacreative.com/wp-content/uploads/2026/12/FS-26-04-VISUALIZATION-FURNITURE-poster.jpg | https://formarosacreative.com/wp-content/uploads/2026/12/FS-26-04-VISUALIZATION-FURNITURE-dh998ekx3t.pdf
 CS 26-05 | EXPERIENTIAL DESIGN | EXPERIENTIAL | NDS | Private Case Study | https://formarosacreative.com/wp-content/uploads/2026/12/FS-26-05-EXPERINTIAL-HELLO-AMERICA-poster-3.jpg | LOCKED
