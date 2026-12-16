@@ -10,9 +10,13 @@
 # - Clicking a poster opens the deck in a lightbox on the page -
 # no per-case-study WordPress pages exist or are needed.
 # - The grid lists case studies in this order, top line first.
-# - NOTE: everything here is public (this file lives on GitHub
-# and the pdfs are public media files). Do not list NDA work
-# until password protection is added back.
+# - NOTE: this file is public (it lives on GitHub).
+# - LOCKED case studies: type a PASSWORD on the card in the
+# Articles app. The card stays on the page with a small padlock
+# after its title and asks for the password. Its line here then ends with the word
+# LOCKED - the real pdf url and the password are kept in
+# WordPress only. NEVER type a locked deck's pdf url into this
+# file by hand, and lock a deck BEFORE its first save.
 #
 # NEW CASE STUDY CHECKLIST:
 # 1. Articles app -> ADJUST CASE STUDIES -> new card.
@@ -25,3 +29,4 @@
 CS 26-01 | CREATIVE DIRECTION | Experiential | Forma Rosa Studio | Forma Rosa Creative Gallery Exhibit for the Wave Column | https://formarosacreative.com/wp-content/uploads/2026/10/CS-26-01-CREATIVE-DIRECTION-EXPERIENTIAL-poster.jpg | https://formarosacreative.com/wp-content/uploads/2026/10/CS-26-01-CREATIVE-DIRECTION-EXPERIENTIAL.pdf
 CS 26-03 | DESIGN DEVELOPMENT | INTERIOR ARCHITECTURE | OAD Interiors | Forma Rosa Creative Design and Technical Development | https://formarosacreative.com/wp-content/uploads/2026/10/CS-26-03-DESIGN-DEVELOPMENT-INTERIOR-ARCHITECTURE-poster.jpg | https://formarosacreative.com/wp-content/uploads/2026/10/CS-26-03-DESIGN-DEVELOPMENT-INTERIOR-ARCHITECTURE.pdf
 CS- 26-04 | VISUALIZATION | EXHIBITION | SOFT WITNESS | Luxury furniture modeling and visualization | https://formarosacreative.com/wp-content/uploads/2026/10/CS-26-04-VISUALIZATION-FURNITURE-poster.jpg | https://formarosacreative.com/wp-content/uploads/2026/10/CS-26-04-VISUALIZATION-FURNITURE.pdf
+CS 26-02 | CREATIVE DIRECTION | Experiential |  | Private case study - placeholder | https://formarosacreative.com/wp-content/uploads/2026/10/CS-26-01-CREATIVE-DIRECTION-EXPERIENTIAL-poster.jpg | https://formarosacreative.com/wp-content/uploads/2026/10/CS-26-01-CREATIVE-DIRECTION-EXPERIENTIAL.pdf

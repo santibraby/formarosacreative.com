@@ -12,6 +12,14 @@
      WordPress page (one time): slug "case-studies", Elementor
      Canvas - paste LOADER - CASE STUDIES.html into its widget.
 
+     LOCKED CASE STUDIES: an index line whose pdf part is the
+     word LOCKED shows its card as usual, with a small padlock
+     after the title. A
+     click asks for the password; the site (route
+     frc/v1/case-unlock) checks it and hands back the pdf url,
+     which is stored only in WordPress - never in this repo.
+     Locks are set in the Articles app (PASSWORD on the card).
+
      [EDIT] SLOT: the title + subline copy below.
      ============================================================ -->
 
@@ -47,6 +55,18 @@
     <button class="frc-cs__lb-close" data-frc-cs-close type="button" aria-label="Close">CLOSE  X</button>
     <div class="frc-cs__lb-stage" data-frc-cs-stage>
       <canvas class="frc-cs__lb-canvas" data-frc-cs-canvas></canvas>
+      <!-- password prompt for a locked case study -->
+      <!-- [EDIT] SLOT: label + line under the title -->
+      <form class="frc-cs__lock" data-frc-cs-lock hidden novalidate>
+        <p class="frc-cs__lock-label">PRIVATE CASE STUDY</p>
+        <p class="frc-cs__lock-title" data-frc-cs-lock-title></p>
+        <p class="frc-cs__lock-sub">Enter the password to open this deck.</p>
+        <div class="frc-cs__lock-row">
+          <input class="frc-cs__lock-in" data-frc-cs-lock-in type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Password" placeholder="Password">
+          <button class="frc-cs__lock-go" data-frc-cs-lock-go type="submit">OPEN</button>
+        </div>
+        <p class="frc-cs__lock-err" data-frc-cs-lock-err hidden></p>
+      </form>
       <div class="frc-cs__lb-spin" data-frc-cs-spin hidden></div>
       <p class="frc-cs__lb-msg" data-frc-cs-msg hidden></p>
     </div>
@@ -285,6 +305,97 @@
     color: var(--ink-dim);
   }
 
+  /* --- locked case studies ------------------------------------- */
+  /* a small padlock right after the card title */
+  .frc-cs__card-lock {
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-left: 0.45em;
+    vertical-align: -0.04em;
+    color: var(--peach-25);
+  }
+  .frc-cs__card-lock svg { display: block; width: 100%; height: 100%; }
+  /* opened in this tab: the shackle swings open, the color quiets */
+  .frc-cs__card-lock.is-open { color: var(--ink-dim); }
+  .frc-cs__lock {
+    width: min(400px, calc(100vw - 48px));
+    text-align: center;
+  }
+  .frc-cs__lock[hidden] { display: none; }
+  .frc-cs__lock-label {
+    margin: 0 0 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: #d4c4b5;
+  }
+  .frc-cs__lock-title {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--grey-0);
+  }
+  .frc-cs__lock-sub {
+    margin: 0 0 26px;
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #999999;
+  }
+  .frc-cs__lock-row { display: flex; gap: 8px; }
+  /* !important: the WP theme styles inputs and buttons globally */
+  .frc-cs__lock-in {
+    flex: 1;
+    min-width: 0;
+    padding: 14px !important;
+    background: #111111 !important;
+    border: 1px solid var(--card-line) !important;
+    border-radius: 3px !important;
+    color: var(--grey-0) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 16px !important;
+    letter-spacing: 0.08em;
+    outline: none;
+    box-shadow: none !important;
+  }
+  .frc-cs__lock-in:focus { border-color: var(--peach-50) !important; }
+  .frc-cs__lock-go,
+  .frc-cs__lock-go:hover,
+  .frc-cs__lock-go:focus,
+  .frc-cs__lock-go:active {
+    flex: none;
+    padding: 14px 20px !important;
+    background: var(--peach-100) !important;
+    border: 1px solid var(--peach-100) !important;
+    border-radius: 3px !important;
+    color: #0a0a0a !important;
+    font-family: var(--font-mono) !important;
+    font-size: 11px !important;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+  }
+  .frc-cs__lock-go:hover,
+  .frc-cs__lock-go:focus { background: var(--peach-75) !important; border-color: var(--peach-75) !important; }
+  .frc-cs__lock-go:disabled { opacity: 0.6; cursor: wait; }
+  .frc-cs__lock-err {
+    margin: 14px 0 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--peach-75);
+  }
+  .frc-cs__lock-err[hidden] { display: none; }
+  /* nothing to flip or zoom while the password prompt is up */
+  .frc-cs__lb.is-locking .frc-cs__lb-arrow,
+  .frc-cs__lb.is-locking .frc-cs__lb-zoom,
+  .frc-cs__lb.is-locking .frc-cs__lb-count { display: none; }
+
   /* --- lightbox ------------------------------------------------ */
   .frc-cs__lb {
     position: fixed;
@@ -514,6 +625,8 @@
   var INDEX_URL = 'https://raw.githubusercontent.com/santibraby/formarosacreative.com/main/HTML/Case%20Studies/CASE%20STUDIES%20-%20INDEX.md';
   var PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
   var PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  /* locked case studies: the site checks the password */
+  var UNLOCK_URL = 'https://formarosacreative.com/wp-json/frc/v1/case-unlock';
 
   var cardsBox = widget.querySelector('[data-frc-cs-cards]');
   var loadingMsg = widget.querySelector('[data-frc-cs-loading]');
@@ -571,7 +684,9 @@
       if (parts.length < 7) return;
       out.push({
         id: parts[0], type: parts[1], ind: parts[2], client: parts[3],
-        blurb: parts[4], img: parts[5], pdf: parts[6]
+        blurb: parts[4], img: parts[5], pdf: parts[6],
+        /* the word LOCKED in the pdf part = password-protected */
+        locked: /^locked$/i.test(parts[6])
       });
     });
     return out;
@@ -794,8 +909,93 @@
     });
   }
 
+  /* ---- locked case studies ---- */
+  var lockForm = widget.querySelector('[data-frc-cs-lock]');
+  var lockIn = widget.querySelector('[data-frc-cs-lock-in]');
+  var lockGo = widget.querySelector('[data-frc-cs-lock-go]');
+  var lockErr = widget.querySelector('[data-frc-cs-lock-err]');
+  var lockTitle = widget.querySelector('[data-frc-cs-lock-title]');
+  var lockCase = null;   /* the case study the prompt is for */
+  /* padlock icons (24px grid, outline) - closed and open */
+  var SVG_HEAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var LOCK_SVG = SVG_HEAD + '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  var LOCK_OPEN_SVG = SVG_HEAD + '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9"/></svg>';
+  /* decks unlocked in this browser tab: case id -> pdf url */
+  var unlocked = {};
+  try { unlocked = JSON.parse(sessionStorage.getItem('frc-cs-unlocked') || '{}') || {}; } catch (e) { unlocked = {}; }
+
+  function lockError(t) {
+    if (!t) { lockErr.setAttribute('hidden', ''); lockErr.textContent = ''; return; }
+    lockErr.textContent = t;
+    lockErr.removeAttribute('hidden');
+  }
+  function hideLock() {
+    lockForm.setAttribute('hidden', '');
+    lb.classList.remove('is-locking');
+    lockCase = null;
+  }
+  function openLock(c) {
+    doc = null;
+    lockCase = c;
+    lbCount.textContent = '';
+    lbMsg.setAttribute('hidden', '');
+    lbCanvas.setAttribute('hidden', '');
+    setSpin(false);
+    lockTitle.textContent = c.type + (c.type && c.ind ? ' - ' : '') + c.ind;
+    lockIn.value = '';
+    lockGo.disabled = false;
+    lockError('');
+    lb.classList.add('is-locking');
+    lockForm.removeAttribute('hidden');
+    lb.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    try { lockIn.focus(); } catch (e) {}
+  }
+  lockForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var c = lockCase;
+    if (!c || lockGo.disabled) return;
+    var pw = lockIn.value.trim();
+    if (!pw) { lockError('ENTER THE PASSWORD'); return; }
+    lockGo.disabled = true;
+    lockError('');
+    fetch(UNLOCK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: c.id, password: pw })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; });
+    }).then(function (res) {
+      lockGo.disabled = false;
+      if (lockCase !== c) return;   /* closed while checking */
+      if (res.status === 200 && res.j && res.j.pdf) {
+        unlocked[c.id] = res.j.pdf;
+        try { sessionStorage.setItem('frc-cs-unlocked', JSON.stringify(unlocked)); } catch (e) {}
+        if (c.tag) {
+          c.tag.innerHTML = LOCK_OPEN_SVG;
+          c.tag.classList.add('is-open');
+          c.tag.setAttribute('title', 'Unlocked');
+        }
+        hideLock();
+        openCase({ pdf: res.j.pdf });
+      } else if (res.status === 429) {
+        lockError('TOO MANY TRIES - WAIT 10 MINUTES');
+      } else if (res.status === 403) {
+        lockError('THAT PASSWORD DID NOT MATCH');
+        try { lockIn.select(); } catch (e) {}
+      } else {
+        lockError('COULD NOT CHECK THE PASSWORD - TRY AGAIN');
+      }
+    }).catch(function () {
+      lockGo.disabled = false;
+      lockError('COULD NOT CHECK THE PASSWORD - TRY AGAIN');
+    });
+  });
+
   function openCase(c) {
     doc = null;
+    lockForm.setAttribute('hidden', '');
+    lb.classList.remove('is-locking');
     lbCount.textContent = '';
     lb.removeAttribute('hidden');
     document.body.style.overflow = 'hidden';
@@ -815,6 +1015,7 @@
     lb.setAttribute('hidden', '');
     document.body.style.overflow = '';
     doc = null;
+    hideLock();
   }
 
   widget.querySelector('[data-frc-cs-close]').addEventListener('click', closeLb);
@@ -856,14 +1057,24 @@
         /* type is the title; industry and client stack on small
            lines below it (client is optional - hides if empty) */
         var alt = c.type + (c.type && c.ind ? ' - ' : '') + c.ind;
+        var isOpen = c.locked && !!unlocked[c.id];
         card.innerHTML = '<span class="frc-cs__card-frame">'
           + '<img class="frc-cs__card-img" src="' + esc(c.img) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async">'
           + '</span>'
-          + '<span class="frc-cs__card-title">' + esc(c.type) + '</span>'
+          + '<span class="frc-cs__card-title">' + esc(c.type)
+          + (c.locked ? '<span class="frc-cs__card-lock' + (isOpen ? ' is-open' : '') + '" role="img" aria-label="Password protected" title="' + (isOpen ? 'Unlocked' : 'Password protected') + '">' + (isOpen ? LOCK_OPEN_SVG : LOCK_SVG) + '</span>' : '')
+          + '</span>'
           + (c.ind ? '<span class="frc-cs__card-ind">' + esc(c.ind) + '</span>' : '')
           + (c.client ? '<span class="frc-cs__card-client">' + esc(c.client) + '</span>' : '')
           + '<span class="frc-cs__card-blurb">' + esc(c.blurb) + '</span>';
-        card.addEventListener('click', function () { openCase(c); });
+        c.tag = card.querySelector('.frc-cs__card-lock');
+        card.addEventListener('click', function () {
+          if (!c.locked) { openCase(c); return; }
+          /* locked: straight in if this tab already unlocked it,
+             otherwise ask for the password */
+          if (unlocked[c.id]) openCase({ pdf: unlocked[c.id] });
+          else openLock(c);
+        });
         cardsBox.appendChild(card);
       });
       if (loadingMsg) {
